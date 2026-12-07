@@ -59,7 +59,7 @@ def main_minecraft():
                     #print(f"Lewy przycisk myszy kliknięty na pozycji: {myszka_y}, {myszka_x}")
 
                     mbx = (myszka_x + monimeraX) // ROZMIAR_BLOKU
-                    mby = myszka_y // ROZMIAR_BLOKU
+                    mby = (myszka_y + monimeraY) // ROZMIAR_BLOKU
                     #print(f"Lewy przycisk myszy kliknięty na pozycji: {mby}, {mbx}")
 
                     if 0 <= mby < len(swiat) and 0 <= mbx < len(swiat[0]):
@@ -71,7 +71,7 @@ def main_minecraft():
                     #print(f"Lewy przycisk myszy kliknięty na pozycji: {myszka_y}, {myszka_x}")
 
                     mbx = (myszka_x + monimeraX) // ROZMIAR_BLOKU
-                    mby = myszka_y // ROZMIAR_BLOKU
+                    mby = (myszka_y + monimeraY) // ROZMIAR_BLOKU
                     #print(f"Lewy przycisk myszy kliknięty na pozycji: {mby}, {mbx}")                    
                     
 

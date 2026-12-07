@@ -28,12 +28,13 @@ def generator_terenu_A(swiat):
         p1 = punkty[segment]
         p2 = punkty[segment + 1]
         wysokosc = round(p1 + essa_plynne*(p2 - p1))
+
         for y in range(WYSOKOSC_SWIATA):
             if y < wysokosc:
                 swiat[y][x] = "powietrze"
             elif y == wysokosc:
                 swiat[y][x] = "trawa"
-            elif y <= wysokosc + 3:
+            elif y <= wysokosc +3:
                 swiat[y][x] = "ziemia"
             else:
                 swiat[y][x] = "kamien"
@@ -68,13 +69,14 @@ def generowanie_rud_Maczeja_i_Alka(swiat):
     for x in range(SZEROKOSC_SWIATA):
         for y in range(WYSOKOSC_SWIATA):
             if swiat[y][x] == "kamien":
-                if random.randint(1, 200) == 1:
+                glembokosc = y - POZIOM_TERENU
+                if glembokosc >= 16 and random.randint(1, 200) == 1:
                     swiat[y][x] = "zelazo"
-                if random.randint(1, 99999) == 1:
+                if glembokosc >= 64 and random.randint(1, 9999) == 1:
                     swiat[y][x] = "red_stone"
                 if random.randint(1, 60) == 1:
                     swiat[y][x] = "wungiel"
-                if random.randint(1, 1000) == 1:
+                if glembokosc >= 100 and random.randint(1, 1000) == 1:
                     swiat[y][x] = "diaxy"
 
     return swiat
