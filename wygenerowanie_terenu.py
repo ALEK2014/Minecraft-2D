@@ -72,7 +72,7 @@ def generowanie_rud_Maczeja_i_Alka(swiat):
                 glembokosc = y - POZIOM_TERENU
                 if glembokosc >= 16 and random.randint(1, 200) == 1:
                     swiat[y][x] = "zelazo"
-                if glembokosc >= 64 and random.randint(1, 9999) == 1:
+                if glembokosc >= 64 and random.randint(1, 999) == 1:
                     swiat[y][x] = "red_stone"
                 if random.randint(1, 60) == 1:
                     swiat[y][x] = "wungiel"

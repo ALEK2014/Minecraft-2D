@@ -1,5 +1,5 @@
 import pygame
-from settings import SZEROKOSC_EKRANU, WYSOKOSC_EKRANU, ROZMIAR_BLOKU, POZIOM_TERENU, PRENDKOSC, GRAWITACJA, SILA_SKOKU, SZEROKOSC_SWIATA, MAX_PRENDKOSC_SPADANIA
+from settings import SZEROKOSC_EKRANU, WYSOKOSC_EKRANU, ROZMIAR_BLOKU, POZIOM_TERENU, PRENDKOSC, GRAWITACJA, SILA_SKOKU, SZEROKOSC_SWIATA, MAX_PRENDKOSC_SPADANIA, ZASIEG
 
 class Gracz:
     def __init__(self):
@@ -76,5 +76,11 @@ class Gracz:
         pygame.draw.rect(screen, (245, 224, 209), (x + 5, y - 3, self.szerokosc - 15, self.wysokosc - 45))
 
 
-
+    def andrzeju_za_daleko_tu_bloku_nie_postawisz(self, swiat, my, mx):
+        srodek_gracza_x = self.x + self.szerokosc / 2 
+        srodek_gracza_y = self.y + self.wysokosc / 2
+        srodek_bloku_x = mx * ROZMIAR_BLOKU + ROZMIAR_BLOKU / 2
+        srodek_bloku_y = my * ROZMIAR_BLOKU + ROZMIAR_BLOKU / 2
+        dx = 
+        dy =
 
