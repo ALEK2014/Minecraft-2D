@@ -20,7 +20,8 @@ def rysuj_swiat_minecraft(swiat_minecraft, screen, monimeraX, monimeraY):
             kolor = KOLORY[blok]
             blok1 = pygame.Rect(pozycja_x, pozycja_y, ROZMIAR_BLOKU, ROZMIAR_BLOKU)
             pygame.draw.rect(screen, kolor, blok1)
-
+def omg_czy_to_blok_najblizszy_blok(swiat, bx, by):
+    return True
 def main_minecraft():
     pygame.init()
     ekran = pygame.display.set_mode((SZEROKOSC_EKRANU, WYSOKOSC_EKRANU))
@@ -32,7 +33,7 @@ def main_minecraft():
 
     swiat = generuj_swiat_minecraft()
     gracz = Gracz()
-    patelnia_blokow = [nazwa for nazwa in KOLORY if nazwa != "powietrze"]
+    patelnia_blokow = [nazwa for nazwa in KOLORY if nazwa != "powietrze"] 
     wybrany_bloczek = patelnia_blokow[0]
     gra = True
     while gra:
@@ -54,6 +55,7 @@ def main_minecraft():
             if zdarzenie.type == pygame.QUIT:
                 gra = False
             if zdarzenie.type == pygame.MOUSEBUTTONDOWN: 
+                #if nie wolno stawiać = true to nie można a jak false to można stawiać bloki
                 if zdarzenie.button == 1:
                     myszka_x, myszka_y = pygame.mouse.get_pos()
                     #print(f"Lewy przycisk myszy kliknięty na pozycji: {myszka_y}, {myszka_x}")
@@ -61,8 +63,7 @@ def main_minecraft():
                     mbx = (myszka_x + monimeraX) // ROZMIAR_BLOKU
                     mby = (myszka_y + monimeraY) // ROZMIAR_BLOKU
                     #print(f"Lewy przycisk myszy kliknięty na pozycji: {mby}, {mbx}")
-
-                    if 0 <= mby < len(swiat) and 0 <= mbx < len(swiat[0]):
+                    if 0 <= mby < len(swiat) and 0 <= mbx < len(swiat[0]) and gracz.andrzeju_za_daleko_tu_bloku_nie_postawisz(swiat, mby, mbx) == False:
                         swiat[mby][mbx] = "powietrze"
 
             
@@ -75,7 +76,7 @@ def main_minecraft():
                     #print(f"Lewy przycisk myszy kliknięty na pozycji: {mby}, {mbx}")                    
                     
 
-                    if 0 <= mby < len(swiat) and 0 <= mbx < len(swiat[0]) and swiat[mby][mbx] == "powietrze":
+                    if 0 <= mby < len(swiat) and 0 <= mbx < len(swiat[0]) and swiat[mby][mbx] == "powietrze" and gracz.andrzeju_za_daleko_tu_bloku_nie_postawisz(swiat, mby, mbx) == False:
 
                         # blok_x = mbx * ROZMIAR_BLOKU
                         # blok_y = mby * ROZMIAR_BLOKU

@@ -78,9 +78,14 @@ class Gracz:
 
     def andrzeju_za_daleko_tu_bloku_nie_postawisz(self, swiat, my, mx):
         srodek_gracza_x = self.x + self.szerokosc / 2 
-        srodek_gracza_y = self.y + self.wysokosc / 2
+        srodek_gracza_y = self.y + self.wysokosc / 4
         srodek_bloku_x = mx * ROZMIAR_BLOKU + ROZMIAR_BLOKU / 2
         srodek_bloku_y = my * ROZMIAR_BLOKU + ROZMIAR_BLOKU / 2
-        dx = 
-        dy =
+        dx = srodek_bloku_x - srodek_gracza_x
+        dy = srodek_bloku_y - srodek_gracza_y
+        odleglosc = (dx * dx + dy * dy) ** 0.5
+
+
+
+        return odleglosc > ZASIEG * ROZMIAR_BLOKU
 
